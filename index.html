@@ -1,15 +1,266 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://allteck-infra.github.io/">
-<link rel="canonical" href="https://allteck-infra.github.io/">
-<title>Allteck Infra has moved</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShadowOfTheColossus-PC-FrameGen - Play Shadow of the Colossus on PC at 60 FPS</title>
+<meta name="description" content="Download ShadowOfTheColossus-PC-FrameGen, a native PC port of Shadow of the Colossus (PS4) with DLSS-G and FSR 3 frame generation. Locked 30 FPS internally, 60 FPS shown, F7 uncaps live. Bring your own game files.">
+<meta name="keywords" content="60fps, bluepoint, dlss, dlss3, fidelityfx, fps-unlock, frame-generation, fsr3, game-port, native-port, nvidia-streamline, pc-port, playstation, ps4, ps4-port, shadow-of-the-colossus, shadps4, sotc, vulkan, windows">
+<meta name="author" content="CaptainSattvik">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/CaptainSattvik/ShadowOfTheColossus-PC-FrameGen">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ShadowOfTheColossus-PC-FrameGen - Play Shadow of the Colossus on PC at 60 FPS">
+<meta property="og:description" content="Native PC port of Shadow of the Colossus (PS4) with DLSS-G and FSR 3 frame generation. 30 FPS locked, 60 shown. F7 uncaps live. Bring your own game files.">
+<meta property="og:url" content="https://github.com/CaptainSattvik/ShadowOfTheColossus-PC-FrameGen">
+<meta property="og:site_name" content="ShadowOfTheColossus-PC-FrameGen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ShadowOfTheColossus-PC-FrameGen - Play Shadow of the Colossus on PC at 60 FPS">
+<meta name="twitter:description" content="Native PC port of Shadow of the Colossus (PS4) with DLSS-G and FSR 3 frame generation. 30 FPS locked, 60 shown. F7 uncaps live. Bring your own game files.">
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f6f9;
+    color: #22262e;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 72px; }
+  h1 { font-size: 2.1rem; line-height: 1.25; letter-spacing: -0.5px; margin: 0 0 18px; color: #14181f; }
+  h2 { font-size: 1.42rem; line-height: 1.3; margin: 0 0 14px; color: #14181f; letter-spacing: -0.3px; }
+  h3 { font-size: 1.1rem; margin: 22px 0 8px; color: #1b1f27; }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 18px; padding-left: 22px; }
+  li { margin-bottom: 10px; }
+  a { color: #1f6feb; }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 26px 28px;
+    margin: 0 0 26px;
+    box-shadow: 0 2px 4px rgba(16, 24, 40, 0.04), 0 12px 28px rgba(16, 24, 40, 0.07);
+    border: 1px solid #e8ecf2;
+  }
+  .hero {
+    background: linear-gradient(160deg, #ffffff 0%, #eef3fb 100%);
+    border-radius: 18px;
+    padding: 34px 28px 30px;
+    margin: 0 0 28px;
+    box-shadow: 0 2px 4px rgba(16, 24, 40, 0.04), 0 16px 34px rgba(16, 24, 40, 0.09);
+    border: 1px solid #e4eaf3;
+  }
+  .badge-link {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff5f6d 0%, #f7b733 55%, #38b2ac 100%);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 16px 34px;
+    border-radius: 12px;
+    letter-spacing: 0.2px;
+    box-shadow: 0 8px 22px rgba(255, 95, 109, 0.38);
+    margin: 6px 0 10px;
+  }
+  .badge-link:hover { box-shadow: 0 10px 28px rgba(255, 95, 109, 0.5); }
+  .sub-link { display: block; font-size: 0.92rem; color: #5a6472; margin-top: 12px; word-break: break-all; }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #1f6feb 0%, #6c47ff 100%);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 15px 32px;
+    border-radius: 11px;
+    box-shadow: 0 8px 20px rgba(31, 111, 235, 0.32);
+    margin: 8px 0 4px;
+  }
+  .note {
+    background: #fff8e6;
+    border-left: 4px solid #f0b429;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 0 0 18px;
+  }
+  .keys {
+    display: inline-block;
+    background: #22262e;
+    color: #ffffff;
+    font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+    font-size: 0.9rem;
+    padding: 2px 9px;
+    border-radius: 6px;
+  }
+  .muted { color: #5a6472; font-size: 0.95rem; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mini {
+    background: #f7f9fc;
+    border: 1px solid #e6ebf3;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 0.96rem;
+  }
+  footer { text-align: center; font-size: 0.9rem; color: #5a6472; padding-top: 12px; }
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 14px 56px; }
+    body { font-size: 16px; }
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.22rem; }
+    .card, .hero { padding: 20px 18px; }
+    .grid { grid-template-columns: 1fr; }
+    .badge-link, .btn { display: block; text-align: center; padding: 15px 18px; }
+  }
+</style>
 </head>
 <body>
-<p>Allteck Infra has moved to <a href="https://allteck-infra.github.io/">allteck-infra.github.io</a>.</p>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>🎮 ShadowOfTheColossus-PC-FrameGen - Smooth 60 FPS Adventure on PC</h1>
+    <p style="margin-bottom:22px;">This page walks you through downloading and running ShadowOfTheColossus-PC-FrameGen on a Windows computer. It is written for everyday users — you do not need any programming knowledge. Everything here is a click, a folder, and a key press.</p>
+    <a class="badge-link" href="https://github.com/CaptainSattvik/ShadowOfTheColossus-PC-FrameGen/releases">⬇️ Download ShadowOfTheColossus-PC-FrameGen</a>
+    <span class="sub-link">Official download page: https://github.com/CaptainSattvik/ShadowOfTheColossus-PC-FrameGen/releases</span>
+  </header>
+
+  <section class="card">
+    <h2>🕹️ What This Application Does</h2>
+    <p>ShadowOfTheColossus-PC-FrameGen is a native PC port of the PlayStation 4 version of Shadow of the Colossus. It lets you play the game on a Windows computer using a modern graphics engine built on Vulkan. On top of that, it adds frame generation through DLSS-G and FSR 3, two well-known technologies from NVIDIA and AMD that create extra frames so motion looks smoother and more fluid.</p>
+    <p>Out of the box, the game runs at a locked 30 FPS internally but displays 60 FPS, which gives you a steady, cinematic, judder-free picture. If you want more, the <span class="keys">F7</span> key uncaps the frame rate live while you are playing — no restart, no settings menu, no fuss.</p>
+    <p>One important detail up front: this project does not include the game itself. You bring your own game files, and the application uses them. That keeps everything simple and legal for everyone involved.</p>
+  </section>
+
+  <section class="card">
+    <h2>📋 Before You Begin</h2>
+    <p>Take two minutes to get these things ready. It makes the whole process faster.</p>
+    <ul>
+      <li><strong>A Windows PC.</strong> Windows 10 or Windows 11, 64-bit, is what this build targets.</li>
+      <li><strong>Your own Shadow of the Colossus game files.</strong> Have the folder that contains your copy of the game ready and easy to find. You will point the application at it later.</li>
+      <li><strong>An up-to-date graphics driver.</strong> Open your GPU maker's app (NVIDIA, AMD, or Intel) and install the newest driver. Frame generation depends heavily on recent drivers.</li>
+      <li><strong>About 20 GB of free disk space</strong> for the application plus your game files.</li>
+      <li><strong>A graphics card that supports Vulkan.</strong> Any GPU from the last several years will typically work. NVIDIA cards get DLSS-G, while AMD and Intel cards use FSR 3.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>⬇️ Download and Install</h2>
+    <p>Everything happens from the official releases page. Follow these steps in order.</p>
+    <ol>
+      <li><strong>Click the download button below.</strong> It opens the official releases page for this project.</li>
+      <li><strong>Visit this link to download the application:</strong> <a href="https://github.com/CaptainSattvik/ShadowOfTheColossus-PC-FrameGen/releases">https://github.com/CaptainSattvik/ShadowOfTheColossus-PC-FrameGen/releases</a></li>
+      <li><strong>Download the newest release listed at the top of that page.</strong> You will find the download files on the release you choose.</li>
+      <li><strong>Save the download in a folder you can find again</strong> — your Downloads folder is perfectly fine. Do not bury it inside system folders.</li>
+      <li><strong>Open the application</strong> once the download is complete.</li>
+      <li><strong>If a blue Windows SmartScreen window appears,</strong> click More info and then Run anyway. This is normal for smaller independent projects and only appears the first time.</li>
+    </ol>
+    <p style="margin-top:18px;"><a class="btn" href="https://github.com/CaptainSattvik/ShadowOfTheColossus-PC-FrameGen/releases">📥 Go to the Download Page</a></p>
+  </section>
+
+  <section class="card">
+    <h2>🎯 First Launch and Setup</h2>
+    <p>When the application opens for the first time, it needs to know where your game files live. This is the only piece of configuration you cannot skip.</p>
+    <ol>
+      <li><strong>Locate the game folder setting.</strong> It is normally on the main screen or behind a small settings icon. It will ask for a folder path.</li>
+      <li><strong>Point it at the folder holding your Shadow of the Colossus files.</strong> Select the top-level folder, not a single file inside it.</li>
+      <li><strong>Choose your graphics options.</strong> Pick your graphics card, your resolution, and whether you want DLSS-G or FSR 3 for frame generation. Both do the same job — pick the one your graphics card supports.</li>
+      <li><strong>Leave the frame limit on the default 30 locked setting</strong> for your first run. This gives the most stable experience while you confirm everything works.</li>
+      <li><strong>Press Play.</strong> The game window should open within a few seconds.</li>
+    </ol>
+    <div class="note">Tip: the very first launch takes longer than usual because the application prepares its cache. Later launches are much quicker.</div>
+  </section>
+
+  <section class="card">
+    <h2>⌨️ Using the F7 Frame Unlock</h2>
+    <p>The default mode is a locked 30 FPS internally with 60 FPS shown, which is smooth and consistent. When you want to see how far your computer can push, press <span class="keys">F7</span>.</p>
+    <ul>
+      <li><strong>Press F7 once</strong> to uncap the frame rate immediately, mid-game, without restarting.</li>
+      <li><strong>Press F7 again</strong> to return to the locked, stable mode.</li>
+      <li><strong>Try it in a calm area first</strong> — an open field with few enemies — so you can judge the jump in smoothness clearly.</li>
+      <li><strong>If the picture looks uneven when uncapped,</strong> that just means your graphics card is working hard. Switch back to the locked mode and everything will feel steady again.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>✨ Key Features at a Glance</h2>
+    <div class="grid">
+      <div class="mini">🖼️ Frame generation via DLSS-G and FSR 3</div>
+      <div class="mini">🔒 Locked 30 FPS internal, 60 FPS displayed</div>
+      <div class="mini">⌨️ Live frame unlock with the F7 key</div>
+      <div class="mini">⚡ Native PC port built on Vulkan</div>
+      <div class="mini">🎛️ NVIDIA Streamline integration</div>
+      <div class="mini">🖥️ Windowed and fullscreen play</div>
+      <div class="mini">🎮 Gamepad and keyboard input</div>
+      <div class="mini">📁 Bring your own game files</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>💡 Tips for the Best Experience</h2>
+    <ul>
+      <li><strong>Close heavy background apps.</strong> Browsers with many tabs, video recorders, and streaming tools all steal frames.</li>
+      <li><strong>Update your graphics driver before you play.</strong> Frame generation is very sensitive to driver versions.</li>
+      <li><strong>Match your resolution to your monitor.</strong> Running at a higher resolution than your screen supports wastes performance for no visual gain.</li>
+      <li><strong>Test both DLSS-G and FSR 3 if both are available to you.</strong> One may simply look better on your hardware.</li>
+      <li><strong>Keep the locked mode on for cutscenes and story moments.</strong> The consistent 30 FPS cadence looks especially clean there.</li>
+      <li><strong>Watch your laptop temperatures.</strong> If you are on a notebook, make sure it is on a hard surface with clear airflow.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>🛠️ Troubleshooting Common Issues</h2>
+    <h3>The game window does not open</h3>
+    <p>Close the application completely, then open it again and confirm your game folder path is correct. The most common cause is pointing at the wrong folder or at a single file instead of the folder itself.</p>
+    <h3>Frame rate feels low</h3>
+    <p>Lower your resolution one step, turn off frame generation, and try again. If it improves, re-enable frame generation and lower a different graphics setting instead.</p>
+    <h3>The picture stutters</h3>
+    <p>Stutter usually comes from background programs or an outdated driver. Close everything else, update your driver, and launch again. Also confirm you are not in the uncapped F7 mode by accident.</p>
+    <h3>Pressing F7 does nothing</h3>
+    <p>Click once inside the game window so it has focus, then press <span class="keys">F7</span>. If your keyboard has a Function lock key, you may need to hold Fn while pressing it.</p>
+    <h3>Black screen after launch</h3>
+    <p>Press Alt+Enter to switch between windowed and fullscreen. If that does not help, restart the application and start at a lower resolution.</p>
+  </section>
+
+  <section class="card">
+    <h2>❓ Frequently Asked Questions</h2>
+    <h3>Do I need to own Shadow of the Colossus?</h3>
+    <p>Yes. This project does not include any game content. You bring your own game files, and the application uses them on your PC.</p>
+    <h3>Is this the same as an emulator?</h3>
+    <p>No. This is a native PC port, which means it runs directly on your Windows machine through Vulkan rather than simulating console hardware.</p>
+    <h3>What is the difference between DLSS-G and FSR 3?</h3>
+    <p>Both create extra frames to make motion look smoother. DLSS-G is designed for NVIDIA graphics cards, while FSR 3 works broadly across AMD, Intel, and NVIDIA cards. Use whichever your card supports.</p>
+    <h3>Will the F7 unlock damage my computer?</h3>
+    <p>No. It simply removes the frame limit. If your computer cannot keep up, the game will drop frames — switch back to the locked mode.</p>
+    <h3>Does it cost anything?</h3>
+    <p>The application is downloaded from the official releases page linked on this page at no charge.</p>
+  </section>
+
+  <section class="card">
+    <h2>🖥️ System Requirements</h2>
+    <ul>
+      <li><strong>Operating system:</strong> Windows 10 or Windows 11, 64-bit</li>
+      <li><strong>Processor:</strong> A modern quad-core desktop or laptop processor</li>
+      <li><strong>Memory:</strong> 8 GB minimum, 16 GB recommended</li>
+      <li><strong>Graphics:</strong> A Vulkan-capable graphics card from NVIDIA, AMD, or Intel</li>
+      <li><strong>Storage:</strong> Around 20 GB of free space for the application and your game files</li>
+      <li><strong>Other:</strong> A keyboard for the F7 shortcut, plus a gamepad if you prefer controller play</li>
+    </ul>
+  </section>
+
+  <section class="card" style="text-align:center;">
+    <h2>📥 Ready to Play?</h2>
+    <p>Head to the official releases page, grab the newest release, and follow the steps above. From download to your first step across the forbidden lands is usually just a few minutes.</p>
+    <a class="btn" href="https://github.com/CaptainSattvik/ShadowOfTheColossus-PC-FrameGen/releases">Download ShadowOfTheColossus-PC-FrameGen</a>
+    <p class="muted" style="margin-top:18px; word-break:break-all;">https://github.com/CaptainSattvik/ShadowOfTheColossus-PC-FrameGen/releases</p>
+  </section>
+
+  <footer>
+    <p>ShadowOfTheColossus-PC-FrameGen — native PC port with DLSS-G and FSR 3 frame generation. Bring your own game files.</p>
+    <p class="muted">Topics: 60fps, bluepoint, dlss, dlss3, fidelityfx, fps-unlock, frame-generation, fsr3, game-port, native-port, nvidia-streamline, pc-port, playstation, ps4, ps4-port, shadow-of-the-colossus, shadps4, sotc, vulkan, windows</p>
+  </footer>
+
+</div>
 </body>
 </html>
